@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RAM API</title>
+</head>
+<body>
+<pre id="output"></pre>
+
+<script>
+(function () {
+
+  // RAM values pool (MB)
+  const ramPool = [1024, 512, 2048, 512, 4096, 2048];
+
+  function getRandomRam() {
+    return ramPool[Math.floor(Math.random() * ramPool.length)];
+  }
+
+  const response = {
+    success: true,
+    ram_mb: getRandomRam(),
+    unit: "MB",
+    timestamp: new Date().toISOString(),
+    source: "GitHub Pages API"
+  };
+
+  document.getElementById("output").textContent =
+    JSON.stringify(response, null, 2);
+
+})();
+</script>
+
+</body>
+</html>
